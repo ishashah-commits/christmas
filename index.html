@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For My Forever Santa</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0f24;--berry:#a3244b;--blush:#ffd9e0;--paper:#fff8f6;--gold:#f2c77d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wine);color:var(--wine);font:500 16px/1.6 Quicksand,sans-serif;padding:24px 14px}
+main{max-width:540px;margin:auto}
+h1,h2{font-family:Parisienne,cursive;font-weight:400;text-align:center;line-height:1.2;margin:0}
+header{color:var(--blush);text-align:center;margin-bottom:28px}
+h1{font-size:3rem;color:var(--gold)}
+.card{background:var(--paper);border-radius:200px 200px 18px 18px;padding:56px 24px 22px;margin-bottom:20px;text-align:center;border:3px solid var(--blush)}
+.card.yes{border-color:var(--gold);box-shadow:0 0 24px #f2c77d88}
+.icon{font-size:2rem}
+.row{display:flex;gap:10px;margin-top:14px}
+button{flex:1;font:700 1rem Quicksand,sans-serif;padding:12px;border-radius:40px;border:2px solid var(--berry);background:none;color:var(--berry);cursor:pointer}
+button[aria-pressed=true],.send{background:var(--berry);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{background:var(--blush);border-radius:18px;padding:24px;text-align:center}
+h2{font-size:2.2rem}
+.send{width:100%;margin-top:20px;background:#a3244b;border-color:var(--gold);padding:16px}
+#msg{color:var(--blush);text-align:center;min-height:2em}
+body{background:radial-gradient(circle at 50% 0,#8e1f48,#4a0f24 55%,#2a0614) fixed}
+h1{font-size:clamp(2.8rem,13vw,4rem);text-shadow:0 0 18px #f2c77d99}
+.card{background:linear-gradient(#fff,#ffe9ee);box-shadow:0 12px 30px #0006}
+.card.yes{box-shadow:0 0 30px #f2c77dcc}
+.card p{font-size:1.08rem}
+.icon{font-size:2.6rem}
+.send{box-shadow:0 0 22px #ff7aa288}
+#cover{position:fixed;inset:0;z-index:5;border:0;border-radius:0;width:100%;background:radial-gradient(#a3244b,#2a0614);color:#ffd9e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#cover b{font:400 2.4rem Parisienne,cursive}
+#cover[hidden]{display:none}
+.heart{position:fixed;top:-30px;z-index:6;pointer-events:none;animation:fall linear forwards}
+@keyframes beat{50%{transform:scale(1.15)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(220deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+.bear{width:170px;max-width:60%;animation:bob 2.4s ease-in-out infinite}
+.love{transform-origin:100px 158px;animation:beat 1.2s infinite}
+.eyes{transform-origin:100px 92px;animation:blink 4s infinite}
+.heart svg{width:18px;opacity:.8}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes blink{95%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.bear,.love,.eyes{animation:none}}
+.pic{width:150px}
+.pic .beat,.pic .sway,.pic .rise{transform-box:fill-box;transform-origin:center}
+.pic .beat{animation:beat 1.3s infinite}
+.pic .sway{animation:sway 2.4s ease-in-out infinite}
+.pic .rise{animation:rise 2.4s infinite}
+.pic .late{animation-delay:1.2s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}40%{opacity:1}to{transform:translateY(-14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pic *{animation:none!important}}
+</style>
+</head>
+<body>
+<!-- version: animated pictures -->
+<button id="cover"><svg class="bear" viewBox="0 0 200 200" role="img" aria-label="A little bear in a Santa hat holding a heart">
+<g fill="#c98d63"><circle cx="55" cy="68" r="20"/><circle cx="145" cy="68" r="20"/><ellipse cx="100" cy="152" rx="52" ry="42"/><circle cx="100" cy="95" r="55"/></g>
+<ellipse cx="100" cy="112" rx="25" ry="19" fill="#f6dcc4"/>
+<g class="eyes" fill="#3a1a14"><circle cx="79" cy="92" r="6"/><circle cx="121" cy="92" r="6"/></g>
+<ellipse cx="100" cy="104" rx="8" ry="6" fill="#3a1a14"/><path d="M90 116q10 10 20 0" fill="none" stroke="#3a1a14" stroke-width="3" stroke-linecap="round"/>
+<g fill="#ff8fa8" opacity=".7"><circle cx="64" cy="110" r="9"/><circle cx="136" cy="110" r="9"/></g>
+<path d="M58 56Q90-8 156 36l-12 26Q110 38 58 56z" fill="#d62848"/><path d="M55 57q48-24 92 5" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="160" cy="40" r="12" fill="#fff"/>
+<path class="love" d="M100 184C40 148 68 118 100 141c32-23 60 7 0 43z" fill="#e8365d"/>
+<g fill="#c98d63"><circle cx="66" cy="153" r="14"/><circle cx="134" cy="153" r="14"/></g></svg><b>A letter for my Santa</b>Tap to open</button>
+<main>
+<header>
+<svg class="bear" viewBox="0 0 200 200" role="img" aria-label="A little bear in a Santa hat holding a heart">
+<g fill="#c98d63"><circle cx="55" cy="68" r="20"/><circle cx="145" cy="68" r="20"/><ellipse cx="100" cy="152" rx="52" ry="42"/><circle cx="100" cy="95" r="55"/></g>
+<ellipse cx="100" cy="112" rx="25" ry="19" fill="#f6dcc4"/>
+<g class="eyes" fill="#3a1a14"><circle cx="79" cy="92" r="6"/><circle cx="121" cy="92" r="6"/></g>
+<ellipse cx="100" cy="104" rx="8" ry="6" fill="#3a1a14"/><path d="M90 116q10 10 20 0" fill="none" stroke="#3a1a14" stroke-width="3" stroke-linecap="round"/>
+<g fill="#ff8fa8" opacity=".7"><circle cx="64" cy="110" r="9"/><circle cx="136" cy="110" r="9"/></g>
+<path d="M58 56Q90-8 156 36l-12 26Q110 38 58 56z" fill="#d62848"/><path d="M55 57q48-24 92 5" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="160" cy="40" r="12" fill="#fff"/>
+<path class="love" d="M100 184C40 148 68 118 100 141c32-23 60 7 0 43z" fill="#e8365d"/>
+<g fill="#c98d63"><circle cx="66" cy="153" r="14"/><circle cx="134" cy="153" r="14"/></g></svg>
+<h1>Dear Forever Santa</h1>
+<p>No expensive gifts on my list. Just you.<br>Read each little wish and pick your answer.</p>
+</header>
+<div id="list"></div>
+<section class="note">
+<h2>And from me to you</h2>
+<p>On your sunshine days and your stormy ones, I’m on your team. When you’re sniffly or strong, giggly or grumpy, you’ll find me right beside you. Probably stealing one bite of your food.</p>
+<p>Yours, Isha</p>
+</section>
+<button class="send" id="send">Send my promises to Isha</button>
+<p id="msg" aria-live="polite"></p>
+</main>
+<script>
+const wishes=[
+["","One whole day each week belongs to us. Cancellations will be reviewed by the Department of Pouting."],
+["","Heavy day? I’ll grab the keys and take you on a late-night drive until your heart feels light."],
+["","When a romantic song plays, I’ll spin you around. Stepping on toes is included at no extra charge."],
+["","When your patience runs out, I’ll share mine. Unlimited refills for my favourite hothead."],
+["","With you, I’ll be the real me. No pretend smiles, and if I’m sad, I’ll tell you."],
+["","On cramp days I’ll be extra soft with you, bring warmth, and agree that everything is annoying."],
+["","Your icy feet are now my official responsibility. Socks, blankets and my brave legs are ready."],
+["","Some days I’ll sneak home early, for no reason except that I wanted more of you."],
+["","You’ll get long, warm hugs with no quick pat and run. I let go only when you do."],
+["","I’ll surprise you with a flower, a fresh treat or a drive to nowhere, just to see you light up."]
+];
+const art=['<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><rect x="30" y="20" width="60" height="60" rx="10" fill="#fff"/><rect x="30" y="20" width="60" height="18" rx="8" fill="#a3244b"/><g class="beat"><g transform="translate(60 62) scale(1.5)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><circle cx="95" cy="22" r="10" fill="#f2c77d"/><g class="sway"><path d="M22 66V52l14-4 12-18h30l12 18 12 4v14z" fill="#e8365d"/><path d="M52 36h11v12H44zM68 36h8l9 12H68z" fill="#fff"/><circle cx="40" cy="68" r="9" fill="#4a0f24"/><circle cx="84" cy="68" r="9" fill="#4a0f24"/></g><path d="M14 82h92" fill="none" stroke="#a3244b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><g class="sway"><circle cx="45" cy="32" r="10" fill="#4a0f24"/><path d="M45 42l-18 40h36z" fill="#a3244b"/><circle cx="73" cy="30" r="10" fill="#4a0f24"/><rect x="63" y="42" width="20" height="30" rx="7" fill="#3f4a7a"/><path d="M68 72v11M79 72v11M50 52l18 0" fill="none" stroke="#4a0f24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rise"><g transform="translate(98 30) scale(0.8)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g><g class="rise late"><g transform="translate(20 40) scale(0.6)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><path d="M36 18h48M36 82h48" fill="none" stroke="#a3244b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20h40L64 50l16 30H40l16-30z" fill="#fff"/><path d="M48 28h24L60 46zM44 78l16-18 16 18z" fill="#f2c77d"/><g class="beat"><g transform="translate(98 52) scale(0.9)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><g class="sway"><circle cx="60" cy="50" r="32" fill="#ffd27d"/><path d="M45 42q5-7 10 0M66 42q5-7 10 0M45 60q15 16 30 0" fill="none" stroke="#4a0f24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="56" r="6" fill="#ff8fa8"/><circle cx="80" cy="56" r="6" fill="#ff8fa8"/></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><rect x="52" y="14" width="16" height="14" rx="4" fill="#a3244b"/><g class="beat"><rect x="34" y="24" width="52" height="62" rx="18" fill="#e8365d"/><g transform="translate(60 57) scale(1.3)"><path class="" fill="#fff" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g><g class="rise"><path d="M100 46q-8-8 0-16" fill="none" stroke="#a3244b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><g class="sway"><path d="M34 16h22v40l-8 22q-20 8-24-10l10-18z" fill="#ff8fa8"/><path d="M66 16h22v34l10 18q-4 18-24 10l-8-22z" fill="#a3244b"/><path d="M34 26h22M66 26h22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rise"><g transform="translate(61 42) scale(0.8)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><path d="M22 48L60 16l38 32z" fill="#a3244b"/><rect x="32" y="46" width="56" height="38" rx="3" fill="#fff"/><rect x="50" y="58" width="20" height="26" rx="8" fill="#e8365d"/><g class="rise"><g transform="translate(90 26) scale(0.8)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g><g class="rise late"><g transform="translate(104 42) scale(0.6)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><g class="sway"><circle cx="44" cy="42" r="18" fill="#c98d63"/><circle cx="76" cy="42" r="18" fill="#8d5a3b"/><rect x="27" y="56" width="34" height="30" rx="15" fill="#c98d63"/><rect x="59" y="56" width="34" height="30" rx="15" fill="#8d5a3b"/><path d="M37 40h6M77 40h6M46 50q5 4 9 0" fill="none" stroke="#4a0f24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 68q20 16 40 0" fill="none" stroke="#f6dcc4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="beat"><g transform="translate(60 18) scale(1)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>', '<svg class="pic" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="48" fill="#ffd9e0"/><g class="sway"><path d="M60 50v36M60 74q-22 2-24-16q20-2 24 16" fill="none" stroke="#3f8f5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="20" r="13" fill="#ff8fa8"/><circle cx="76" cy="32" r="13" fill="#ff8fa8"/><circle cx="70" cy="49" r="13" fill="#ff8fa8"/><circle cx="50" cy="49" r="13" fill="#ff8fa8"/><circle cx="44" cy="32" r="13" fill="#ff8fa8"/><circle cx="60" cy="36" r="11" fill="#f2c77d"/></g><g class="beat"><g transform="translate(94 62) scale(0.9)"><path class="" fill="#e8365d" d="M0 9C-20-5-6-17 0-7C6-17 20-5 0 9z"/></g></g></svg>'];
+const answers=[];
+const list=document.getElementById("list"),msg=document.getElementById("msg");
+wishes.forEach(([icon,text],i)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`<div>${art[i]}</div><p>${text}</p><div class="row"><button aria-pressed="false">I accept</button><button aria-pressed="false">Maybe</button></div>`;
+  const btns=card.querySelectorAll("button");
+  btns.forEach((b,n)=>b.onclick=()=>{
+    answers[i]=n===0;
+    btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
+    card.classList.toggle("yes",n===0);
+    msg.textContent="";
+  });
+  list.appendChild(card);
+});
+document.getElementById("send").onclick=()=>{
+  const left=wishes.filter((_,i)=>answers[i]===undefined).length;
+  if(left){msg.textContent=`Santa, ${left} wish${left>1?"es are":" is"} still waiting for your answer.`;return;}
+  const yes=wishes.filter((_,i)=>answers[i]);
+  if(!yes.length){msg.textContent="Santa, accept at least one wish so there’s a promise to send.";return;}
+  const text="From your personal Forever Santa\nTo my favourite girl, Isha\n\nI’ve read your wishes, and here’s what I promise you:\n\n"
+    +yes.map(([icon,t])=>"- "+t).join("\n\n")
+    +"\n\nSealed with a hug,\nYour Forever Santa ";
+  location.href="https://api.whatsapp.com/send?phone=919327868677&text="+encodeURIComponent(text);
+};
+function drop(){
+  const h=document.createElement("span");
+  h.className="heart";h.setAttribute("aria-hidden","true");
+  h.innerHTML='<svg viewBox="0 0 32 29" width="30" aria-hidden="true"><path fill="#e8365d" d="M16 29C-14 11 6-9 16 7c10-16 30 4 0 22z"/></svg>';
+  h.style.left=Math.random()*95+"vw";
+  h.style.animationDuration=5+Math.random()*5+"s";
+  h.onanimationend=()=>h.remove();
+  document.body.appendChild(h);
+}
+setInterval(drop,700);
+document.getElementById("cover").onclick=e=>{e.currentTarget.hidden=true;for(let i=0;i<20;i++)setTimeout(drop,i*80);};
+</script>
+</body>
+</html>
