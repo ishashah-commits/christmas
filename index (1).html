@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For My Forever Santa</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0f24;--berry:#a3244b;--blush:#ffd9e0;--paper:#fff8f6;--gold:#f2c77d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wine);color:var(--wine);font:500 16px/1.6 Quicksand,sans-serif;padding:24px 14px}
+main{max-width:540px;margin:auto}
+h1,h2{font-family:Parisienne,cursive;font-weight:400;text-align:center;line-height:1.2;margin:0}
+header{color:var(--blush);text-align:center;margin-bottom:28px}
+h1{font-size:3rem;color:var(--gold)}
+.card{background:var(--paper);border-radius:200px 200px 18px 18px;padding:56px 24px 22px;margin-bottom:20px;text-align:center;border:3px solid var(--blush)}
+.card.yes{border-color:var(--gold);box-shadow:0 0 24px #f2c77d88}
+.icon{font-size:2rem}
+.row{display:flex;gap:10px;margin-top:14px}
+button{flex:1;font:700 1rem Quicksand,sans-serif;padding:12px;border-radius:40px;border:2px solid var(--berry);background:none;color:var(--berry);cursor:pointer}
+button[aria-pressed=true],.send{background:var(--berry);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{background:var(--blush);border-radius:18px;padding:24px;text-align:center}
+h2{font-size:2.2rem}
+.send{width:100%;margin-top:20px;background:#a3244b;border-color:var(--gold);padding:16px}
+#msg{color:var(--blush);text-align:center;min-height:2em}
+body{background:radial-gradient(circle at 50% 0,#8e1f48,#4a0f24 55%,#2a0614) fixed}
+h1{font-size:clamp(2.8rem,13vw,4rem);text-shadow:0 0 18px #f2c77d99}
+.card{background:linear-gradient(#fff,#ffe9ee);box-shadow:0 12px 30px #0006}
+.card.yes{box-shadow:0 0 30px #f2c77dcc}
+.card p{font-size:1.08rem}
+.icon{font-size:2.6rem}
+.send{box-shadow:0 0 22px #ff7aa288}
+#cover{position:fixed;inset:0;z-index:5;border:0;border-radius:0;width:100%;background:radial-gradient(#a3244b,#2a0614);color:#ffd9e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#cover span{font-size:6rem;animation:beat 1.4s infinite}
+#cover b{font:400 2.4rem Parisienne,cursive}
+#cover[hidden]{display:none}
+.heart{position:fixed;top:-30px;z-index:6;pointer-events:none;animation:fall linear forwards}
+@keyframes beat{50%{transform:scale(1.15)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(220deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){#cover span{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<button id="cover"><span>💌</span><b>A letter for my Santa</b>Tap to open</button>
+<main>
+<header>
+<h1>Dear Forever Santa</h1>
+<p>No expensive gifts on my list. Just you.<br>Read each little wish and pick your answer. 🎄</p>
+</header>
+<div id="list"></div>
+<section class="note">
+<h2>And from me to you</h2>
+<p>On your sunshine days and your stormy ones, I’m on your team. When you’re sniffly or strong, giggly or grumpy, you’ll find me right beside you. Probably stealing one bite of your food. 🤍</p>
+<p>Yours, Isha</p>
+</section>
+<button class="send" id="send">Send my promises to Isha 💌</button>
+<p id="msg" aria-live="polite"></p>
+</main>
+<script>
+const wishes=[
+["🗓️","One whole day each week belongs to us. Cancellations will be reviewed by the Department of Pouting."],
+["🚗","Heavy day? I’ll grab the keys and take you on a late-night drive until your heart feels light."],
+["💃","When a romantic song plays, I’ll spin you around. Stepping on toes is included at no extra charge."],
+["🧘","When your patience runs out, I’ll share mine. Unlimited refills for my favourite hothead."],
+["🫶","With you, I’ll be the real me. No pretend smiles, and if I’m sad, I’ll tell you."],
+["🍫","On cramp days I’ll be extra soft with you, bring warmth, and agree that everything is annoying."],
+["🧦","Your icy feet are now my official responsibility. Socks, blankets and my brave legs are ready."],
+["🏡","Some days I’ll sneak home early, for no reason except that I wanted more of you."],
+["🤗","You’ll get long, warm hugs with no quick pat and run. I let go only when you do."],
+["🌷","I’ll surprise you with a flower, a fresh treat or a drive to nowhere, just to see you light up."]
+];
+const answers=[];
+const list=document.getElementById("list"),msg=document.getElementById("msg");
+wishes.forEach(([icon,text],i)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`<div class="icon">${icon}</div><p>${text}</p><div class="row"><button aria-pressed="false">I accept 💖</button><button aria-pressed="false">Maybe 🙈</button></div>`;
+  const btns=card.querySelectorAll("button");
+  btns.forEach((b,n)=>b.onclick=()=>{
+    answers[i]=n===0;
+    btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
+    card.classList.toggle("yes",n===0);
+    msg.textContent="";
+  });
+  list.appendChild(card);
+});
+document.getElementById("send").onclick=()=>{
+  const left=wishes.filter((_,i)=>answers[i]===undefined).length;
+  if(left){msg.textContent=`Santa, ${left} wish${left>1?"es are":" is"} still waiting for your answer.`;return;}
+  const yes=wishes.filter((_,i)=>answers[i]);
+  if(!yes.length){msg.textContent="Santa, accept at least one wish so there’s a promise to send 🥺";return;}
+  const text="💌 From your personal Forever Santa\nTo my favourite girl, Isha\n\nI’ve read your wishes, and here’s what I promise you:\n\n"
+    +yes.map(([icon,t])=>icon+" "+t).join("\n\n")
+    +"\n\nSealed with a hug,\nYour Forever Santa 🎅❤️";
+  location.href="https://api.whatsapp.com/send?phone=919327868677&text="+encodeURIComponent(text);
+};
+const hearts=["❤️","💕","🌹","✨","❄️"];
+function drop(){
+  const h=document.createElement("span");
+  h.className="heart";h.setAttribute("aria-hidden","true");
+  h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left=Math.random()*95+"vw";
+  h.style.animationDuration=5+Math.random()*5+"s";
+  h.onanimationend=()=>h.remove();
+  document.body.appendChild(h);
+}
+setInterval(drop,700);
+document.getElementById("cover").onclick=e=>{e.currentTarget.hidden=true;for(let i=0;i<20;i++)setTimeout(drop,i*80);};
+</script>
+</body>
+</html>
